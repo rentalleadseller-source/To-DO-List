@@ -1,81 +1,757 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14532d"><meta name="description" content="আমার আত্মশুদ্ধি — Personal Islamic Growth & Self Development">
-<link rel="manifest" href="manifest.json"><title>আমার আত্মশুদ্ধি</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d26">
+<meta name="description" content="আমার আত্মশুদ্ধি — Premium Islamic Growth & Dynamic To-Do App">
+<link rel="manifest" href="manifest.json">
+<title>আমার আত্মশুদ্ধি</title>
 <style>
-:root{--bg:#f4f7f2;--card:#fff;--ink:#17251c;--muted:#68776c;--line:#e1e9df;--green:#17633b;--soft:#e8f3e9;--red:#b43c36;--gold:#9a6b12;--shadow:0 8px 24px #163b1b0d}
-[data-theme=dark]{--bg:#101a14;--card:#19271e;--ink:#edf5ee;--muted:#a8b8aa;--line:#2d4032;--green:#80c99a;--soft:#233b2b;--red:#ff8b80;--gold:#e6bd68;--shadow:0 8px 24px #0003}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif;line-height:1.5}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:16px 14px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.iconbtn,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.small{padding:6px 9px;font-size:13px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 12px;border-radius:20px}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:var(--shadow)}.hero{background:linear-gradient(135deg,#14532d,#287849);color:white;border:0}.hero .muted{color:#d7eadc}.scoreline{display:flex;justify-content:space-between;align-items:end}.score{font-size:38px;font-weight:800;letter-spacing:-1px}.progress{height:9px;background:#ffffff38;border-radius:20px;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:#c5f1cf;border-radius:20px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--soft);border-radius:14px;padding:12px}.metric-button{display:block;width:100%;text-align:left;color:var(--ink);font:inherit;border:0;cursor:pointer;min-height:78px;touch-action:manipulation}.metric-button:active{transform:scale(.985);opacity:.85}.metric-button:focus-visible{outline:2px solid var(--green);outline-offset:2px}.metric b{display:block;font-size:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.sectionhead h2{font-size:17px;margin:3px 0}.group{margin:15px 0}.group h3{font-size:15px;margin:0 0 8px}.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--green);margin-top:3px}.task label{flex:1}.points{color:var(--muted);font-size:13px;white-space:nowrap}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);margin:5px 0 10px}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row .field{flex:1}.hidden{display:none!important}.pill{font-size:12px;background:var(--soft);color:var(--green);padding:4px 8px;border-radius:20px}.listitem{padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.bottomnote{font-size:12px;color:var(--muted);text-align:center;margin:24px 0}.danger{color:var(--red)}.empty{padding:20px;text-align:center;color:var(--muted)}.quote{font-size:16px;line-height:1.8}.smallmuted{font-size:12px;color:var(--muted)}@media(min-width:620px){.grid.three{grid-template-columns:repeat(3,1fr)}}
-</style></head>
-<body><main class="app">
-<header class="top"><div class="brand"><div class="logo">🌱</div><div><h1 id="appTitle">আমার আত্মশুদ্ধি</h1><small id="subtitle">My Tazkiyah · প্রতিদিন একটু ভালো</small></div></div><div class="row"><button class="iconbtn" id="langBtn" title="Language">বাংলা</button><button class="iconbtn" id="themeBtn" title="Theme">☾</button></div></header>
-<nav class="tabs" id="tabs"></nav><section id="view"></section>
-<div class="bottomnote">তোমার তথ্য এই ডিভাইসেই সংরক্ষিত থাকে · Your data stays on this device.</div>
+:root{
+  --bg:#f2f5f3;--bg2:#e8eee9;--card:#ffffff;--ink:#111c16;--muted:#5c6e63;
+  --line:#dfe7e1;--green:#136f42;--green-dark:#0b4629;--green-soft:#e4f3eb;
+  --gold:#b47b16;--gold-soft:#fbf3e1;--red:#c93b35;--red-soft:#fdeceb;
+  --blue:#2563eb;--blue-soft:#eff6ff;
+  --shadow:0 10px 30px rgba(13,48,30,0.06);--shadow-sm:0 2px 8px rgba(13,48,30,0.04);
+  --nav-bg:rgba(255,255,255,0.88);
+}
+[data-theme=dark]{
+  --bg:#0b130f;--bg2:#111c16;--card:#15221b;--ink:#eef5f0;--muted:#97aba0;
+  --line:#23362c;--green:#4cc38a;--green-dark:#0a291a;--green-soft:#1a3326;
+  --gold:#eab348;--gold-soft:#2d2412;--red:#f87171;--red-soft:#311818;
+  --blue:#60a5fa;--blue-soft:#17253b;
+  --shadow:0 12px 32px rgba(0,0,0,0.35);--shadow-sm:0 2px 10px rgba(0,0,0,0.2);
+  --nav-bg:rgba(21,34,27,0.9);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Noto Sans Bengali","Segoe UI",sans-serif;padding-bottom:96px;transition:background .2s,color .2s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:720px;margin:0 auto;padding:14px 16px}
+
+/* Top Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 16px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#136f42,#093b22);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 16px rgba(19,111,66,0.28)}
+.brand h1{font-size:19px;font-weight:800;margin:0;letter-spacing:-0.3px}
+.brand small{color:var(--muted);font-size:12px;display:block}
+.top-actions{display:flex;gap:8px;align-items:center}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;height:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;box-shadow:var(--shadow-sm);transition:transform .12s}
+.iconbtn:active{transform:scale(.95)}
+.streak-pill{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(180,123,22,0.2);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+
+/* Cards & Hero */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:var(--shadow);transition:transform .15s}
+.hero{background:linear-gradient(135deg,#0f4c2e 0%,#187849 55%,#1f8e57 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.07);pointer-events:none}
+.hero .muted{color:rgba(255,255,255,0.82);font-size:12.5px}
+.scoreline{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px}
+.score{font-size:42px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.score span{font-size:16px;font-weight:500;opacity:.8}
+.progress{height:10px;background:rgba(255,255,255,0.22);border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#a7f3d0,#ffffff);border-radius:20px;transition:width .4s cubic-bezier(.22,1,.36,1)}
+
+/* Grids & Metrics */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-sm)}
+.metric-button{display:flex;flex-direction:column;justify-content:space-between;width:100%;text-align:left;color:var(--ink);min-height:84px;transition:transform .12s,border-color .15s}
+.metric-button:active{transform:scale(.97)}
+.metric-button:hover{border-color:var(--green)}
+.metric b{display:block;font-size:21px;font-weight:800;margin-top:4px;color:var(--green)}
+.mini-bar{height:5px;background:var(--bg2);border-radius:10px;overflow:hidden;margin-top:8px}
+.mini-bar i{display:block;height:100%;background:var(--green);border-radius:10px}
+
+/* Buttons & Pills */
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:10px 14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 4px 14px rgba(19,111,66,0.25)}
+.btn.small{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.btn.danger{color:var(--red);border-color:rgba(201,59,53,0.25);background:var(--red-soft)}
+.pill{font-size:11.5px;font-weight:700;background:var(--green-soft);color:var(--green);padding:4px 10px;border-radius:20px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.sectionhead h2,.sectionhead h3{font-size:16.5px;font-weight:700;margin:0}
+
+/* Dynamic To-Do Items */
+.filter-bar{display:flex;gap:6px;overflow:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:20px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.todo-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:9px 0;box-shadow:var(--shadow-sm);transition:opacity .2s,transform .15s}
+.todo-card.done{opacity:.65;background:var(--bg2)}
+.todo-main{display:flex;align-items:flex-start;gap:11px}
+.chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--green);display:grid;place-items:center;flex-shrink:0;margin-top:2px;background:transparent;color:#fff;font-size:13px;font-weight:800;transition:all .15s}
+.chk.checked{background:var(--green)}
+.todo-body{flex:1;min-width:0}
+.todo-title{font-weight:600;font-size:15px;word-break:break-word}
+.todo-card.done .todo-title{text-decoration:line-through;color:var(--muted)}
+.todo-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px}
+.p-high{background:var(--red-soft);color:var(--red)}
+.p-med{background:var(--gold-soft);color:var(--gold)}
+.p-low{background:var(--blue-soft);color:var(--blue)}
+.tag-cat{background:var(--bg2);color:var(--muted)}
+.tag-time{background:var(--green-soft);color:var(--green)}
+.todo-actions{display:flex;gap:4px}
+.icon-mini{border:0;background:transparent;color:var(--muted);padding:4px 6px;border-radius:8px;font-size:14px}
+.icon-mini:hover{background:var(--bg2);color:var(--ink)}
+
+/* Subtasks */
+.subtasks{margin:10px 0 0 33px;padding-left:10px;border-left:2px solid var(--line)}
+.sub-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13.5px}
+.sub-item input{accent-color:var(--green);width:15px;height:15px}
+.sub-item.sub-done span{text-decoration:line-through;color:var(--muted)}
+
+/* Forms & Inputs */
+.field{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 11px;transition:border-color .15s}
+.field:focus{outline:none;border-color:var(--green)}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0}
+.row .field{flex:1}
+.locbox{background:var(--bg2);padding:12px;border-radius:15px;margin:10px 0}
+.listitem{padding:11px 0;border-bottom:1px solid var(--line)}
+.listitem:last-child{border:0}
+.bar{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:10px}
+.muted{color:var(--muted)}
+.smallmuted{font-size:12px;color:var(--muted)}
+.quote{font-size:16px;line-height:1.8;font-style:italic}
+.empty{padding:26px 16px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+
+/* Bottom Floating Navigation & FAB */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.nav-item{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:12px;transition:color .15s}
+.nav-item span:first-child{font-size:18px;line-height:1.2}
+.nav-item.active{color:var(--green)}
+.fab{position:fixed;right:18px;bottom:76px;width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#136f42,#0b4629);color:#fff;border:0;font-size:26px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(19,111,66,0.4);z-index:35;transition:transform .15s}
+.fab:active{transform:scale(.92)}
+
+/* Modal & Toast */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);display:grid;place-items:end center;z-index:60;padding:12px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:24px;width:100%;max-width:540px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.3);animation:slideUp .2s ease-out;max-height:88vh;overflow:auto}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(min-width:600px){.modal-backdrop{place-items:center}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111c16;color:#fff;padding:10px 18px;border-radius:30px;font-size:13px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.25);z-index:90;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🌱</div>
+      <div>
+        <h1 id="appTitle">আমার আত্মশুদ্ধি</h1>
+        <small id="subtitle">Dynamic Tazkiyah & To-Do</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="streak-pill" id="streakBadge" title="Daily Streak">🔥 0</span>
+      <button class="iconbtn hidden" id="installBtn" title="Install App">📲</button>
+      <button class="iconbtn" id="langBtn">বাংলা</button>
+      <button class="iconbtn" id="themeBtn">☾</button>
+    </div>
+  </header>
+
+  <section id="view"></section>
 </main>
+
+<button class="fab" id="fabAdd" title="Add New Task">+</button>
+<nav class="bottom-nav" id="bottomNav"></nav>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
 <script>
 const $=s=>document.querySelector(s), today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
-const groups=[
-{bn:'১. ইমান ও ইবাদত',en:'1. Faith & Worship',items:[['পাঁচ ওয়াক্ত নামাজ আদায়','Perform the five daily prayers',10],['১০ মিনিট কোরআন তিলাওয়াত ও অর্থ বোঝা','Read Quran and understand its meaning for 10 minutes',5],['সকাল-সন্ধ্যার যিকির ও ইস্তিগফার','Morning/evening adhkar and istighfar',5],['দোয়া, দরুদ ও আল্লাহকে স্মরণ','Dua, salawat and remembrance of Allah',5],['সামর্থ্য অনুযায়ী সাদাকা','Give charity within your means',5]]},
-{bn:'২. চরিত্র ও মানসিক উন্নয়ন',en:'2. Character & Mindset',items:[['সবার কথায় ভুল ধরার অভ্যাস ত্যাগ','Avoid constantly finding fault in others',4],['নিজের রাগ নিয়ন্ত্রণ','Control anger',4],['কথা বলার আগে পরিণতি চিন্তা','Think before speaking',4],['পরনিন্দা, মিথ্যা ও অহংকার থেকে বিরত','Avoid backbiting, lies and arrogance',4],['অন্যের কথা মনোযোগ দিয়ে শোনা ও সম্মান','Listen attentively and show respect',3],['নিজের ভুল স্বীকার ও ক্ষমা চাওয়া','Admit mistakes and apologise',3],['হিংসা ও আত্মগর্ব নিয়ন্ত্রণ','Guard against envy and self-conceit',3]]},
-{bn:'৩. আত্মনিয়ন্ত্রণ ও শৃঙ্খলা',en:'3. Discipline & Self-control',items:[['অপ্রয়োজনীয় মোবাইল ব্যবহার এড়িয়ে চলা','Avoid unnecessary phone use',3],['সময়ের প্রতি গুরুত্ব দেওয়া','Value your time',3],['সময়ের কাজ সময়ে সম্পন্ন করা','Complete tasks on time',3],['খাবার, ঘুম ও শরীরচর্চায় শৃঙ্খলা','Keep discipline in food, sleep and exercise',3],['প্রতিশ্রুতি রক্ষা করা','Keep your promises',3]]},
-{bn:'৪. পরিবার ও মানুষের হক',en:'4. Family & People’s Rights',items:[['স্ত্রী ও সন্তানের প্রতি ভালোবাসা ও দায়িত্ব','Love and care for spouse and children',4],['বাবা-মায়ের খোঁজখবর নেওয়া','Check on your parents',3],['মানুষের সঙ্গে সুন্দর ব্যবহার','Treat people kindly',3],['কারও হক নষ্ট না করা ও পাওনা পরিশোধ','Respect others’ rights and repay dues',3],['কাউকে কষ্ট দিলে ক্ষমা চাওয়া','Apologise if you hurt someone',2]]},
-{bn:'৫. আত্মপর্যালোচনা ও আত্মউন্নয়ন',en:'5. Reflection & Growth',items:[['দিনশেষে নিজের ভুল ও কাজের হিসাব','Review your actions and mistakes',4],['সারাদিনের আর্থিক লেনদেনের হিসাব','Record daily financial transactions',3],['আত্মউন্নয়নের জন্য শেখা','Learn something for self-improvement',3],['আগামীকালের পরিকল্পনা করা','Plan for tomorrow',3],['ভুল থেকে শিক্ষা নিয়ে পরিবর্তনের চেষ্টা','Learn from mistakes and improve',2]]}
+
+/* Focused Locations: Kushtia, Chandpur & Dhaka */
+const LOCATIONS={
+  Kushtia:{
+    en:'Kushtia',bn:'কুষ্টিয়া',
+    thanas:[
+      {en:'Kushtia Sadar',bn:'কুষ্টিয়া সদর',lat:23.8907,lon:89.1099},
+      {en:'Kumarkhali',bn:'কুমারখালী',lat:23.8548,lon:89.2421},
+      {en:'Khoksa',bn:'খোকসা',lat:23.7963,lon:89.2869},
+      {en:'Mirpur',bn:'মিরপুর',lat:23.9383,lon:88.9904},
+      {en:'Bheramara',bn:'ভেড়ামারা',lat:24.0245,lon:88.9923},
+      {en:'Daulatpur',bn:'দৌলতপুর',lat:24.0064,lon:88.8421}
+    ]
+  },
+  Chandpur:{
+    en:'Chandpur',bn:'চাঁদপুর',
+    thanas:[
+      {en:'Chandpur Sadar',bn:'চাঁদপুর সদর',lat:23.2333,lon:90.6712},
+      {en:'Faridganj',bn:'ফরিদগঞ্জ',lat:23.1268,lon:90.7478},
+      {en:'Haimchar',bn:'হাইমচর',lat:23.0686,lon:90.6425},
+      {en:'Haziganj',bn:'হাজীগঞ্জ',lat:23.2519,lon:90.8550},
+      {en:'Kachua',bn:'কচুয়া',lat:23.3526,lon:90.8924},
+      {en:'Matlab Uttar',bn:'মতলব উত্তর',lat:23.4285,lon:90.6789},
+      {en:'Matlab Dakshin',bn:'মতলব দক্ষিণ',lat:23.3508,lon:90.7089},
+      {en:'Shahrasti',bn:'শাহরাস্তি',lat:23.2189,lon:90.9506}
+    ]
+  },
+  Dhaka:{
+    en:'Dhaka',bn:'ঢাকা',
+    thanas:[
+      {en:'Dhanmondi',bn:'ধানমন্ডি',lat:23.7461,lon:90.3742},
+      {en:'Mirpur',bn:'মিরপুর',lat:23.8223,lon:90.3654},
+      {en:'Uttara',bn:'উত্তরা',lat:23.8759,lon:90.3795},
+      {en:'Gulshan',bn:'গুলশান',lat:23.7925,lon:90.4078},
+      {en:'Mohammadpur',bn:'মোহাম্মদপুর',lat:23.7662,lon:90.3589},
+      {en:'Motijheel',bn:'মতিঝিল',lat:23.7330,lon:90.4172},
+      {en:'Tejgaon',bn:'তেজগাঁও',lat:23.7598,lon:90.3926},
+      {en:'Badda',bn:'বাড্ডা',lat:23.7805,lon:90.4267},
+      {en:'Savar',bn:'সাভার',lat:23.8583,lon:90.2667},
+      {en:'Keraniganj',bn:'কেরানীগঞ্জ',lat:23.6819,lon:90.3125}
+    ]
+  }
+};
+
+const CATEGORIES=[
+  {id:'faith',bn:'ইমান ও ইবাদত',en:'Faith & Worship'},
+  {id:'character',bn:'চরিত্র ও মানসিকতা',en:'Character & Mindset'},
+  {id:'discipline',bn:'শৃঙ্খলা ও কাজ',en:'Discipline & Work'},
+  {id:'family',bn:'পরিবার ও হক',en:'Family & Rights'},
+  {id:'personal',bn:'ব্যক্তিগত টু-ডু',en:'Personal To-Do'}
 ];
-const nav=[['home','⌂','হোম','Home'],['tracker','✓','দৈনিক ট্র্যাকার','Daily Tracker'],['learn','☪','শিক্ষা','Learning'],['diary','✎','ডায়েরি','Diary'],['finance','৳','হিসাব','Finance'],['reports','▥','রিপোর্ট','Reports'],['settings','⚙','সেটিংস','Settings']];
-const fresh=()=>({checks:{},prayers:{},diary:[],finance:[],settings:{lang:'bn',theme:'light'},reminders:{enabled:false,time:'21:30'},prayerSettings:{city:'',country:'Bangladesh',method:1,school:1,notify:true,minutes:10},prayerTimes:null,prayerDate:null});
-let db=load(),page='home',selectedGroup=null;
-function load(){try{return JSON.parse(localStorage.getItem('tazkiyahDB'))||{days:{},...fresh()}}catch(e){return {days:{},...fresh()}}}
-function save(){localStorage.setItem('tazkiyahDB',JSON.stringify(db))}
-function day(){return db.days[today()]||(db.days[today()]={checks:{},prayers:{},reflection:{}})}
+
+/* Default seed tasks (fully editable & deletable by user!) */
+const DEFAULT_TASKS=[
+  {id:'t1',cat:'faith',bn:'১০ মিনিট কোরআন তিলাওয়াত ও অর্থ বোঝা',en:'Read Quran & meaning (10 mins)',pts:5,priority:'high',type:'daily',time:'06:00',subtasks:[]},
+  {id:'t2',cat:'faith',bn:'সকাল-সন্ধ্যার যিকির ও ইস্তিগফার',en:'Morning/evening adhkar & istighfar',pts:5,priority:'high',type:'daily',time:'',subtasks:[]},
+  {id:'t3',cat:'faith',bn:'দোয়া, দরুদ ও আল্লাহকে স্মরণ',en:'Dua, salawat & remembrance of Allah',pts:5,priority:'med',type:'daily',time:'',subtasks:[]},
+  {id:'t4',cat:'faith',bn:'সামর্থ্য অনুযায়ী সাদাকা',en:'Give charity within means',pts:5,priority:'med',type:'daily',time:'',subtasks:[]},
+  {id:'t5',cat:'character',bn:'রাগ নিয়ন্ত্রণ ও কথা বলার আগে চিন্তা',en:'Control anger & think before speaking',pts:6,priority:'high',type:'daily',time:'',subtasks:[]},
+  {id:'t6',cat:'character',bn:'পরনিন্দা, মিথ্যা ও হিংসা থেকে বিরত থাকা',en:'Avoid backbiting, lies & envy',pts:6,priority:'high',type:'daily',time:'',subtasks:[]},
+  {id:'t7',cat:'discipline',bn:'অপ্রয়োজনীয় মোবাইল ব্যবহার এড়িয়ে চলা',en:'Avoid unnecessary phone scrolling',pts:5,priority:'med',type:'daily',time:'',subtasks:[]},
+  {id:'t8',cat:'discipline',bn:'সময়ের কাজ সময়ে সম্পন্ন করা',en:'Complete scheduled work on time',pts:5,priority:'high',type:'daily',time:'',subtasks:[]},
+  {id:'t9',cat:'family',bn:'বাবা-মা ও পরিবারের খোঁজখবর নেওয়া',en:'Check on parents & care for family',pts:5,priority:'high',type:'daily',time:'20:30',subtasks:[]},
+  {id:'t10',cat:'personal',bn:'দিনশেষে নিজের কাজের আত্মপর্যালোচনা',en:'End-of-day self reflection',pts:5,priority:'med',type:'daily',time:'22:00',subtasks:[]}
+];
+
+const NAV_ITEMS=[
+  ['home','⌂','হোম','Home'],
+  ['tasks','☑','টু-ডু লিস্ট','Tasks'],
+  ['diary','✎','ডায়েরি','Diary'],
+  ['finance','৳','হিসাব','Finance'],
+  ['reports','▥','রিপোর্ট','Reports'],
+  ['settings','⚙','সেটিংস','Settings']
+];
+
+const fresh=()=>({
+  tasks:JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+  days:{},
+  diary:[],
+  finance:[],
+  settings:{lang:'bn',theme:'light'},
+  reminders:{enabled:false,time:'21:30'},
+  prayerSettings:{district:'Kushtia',thana:'Kushtia Sadar',lat:23.8907,lon:89.1099,method:1,school:1,notify:true,minutes:10},
+  prayerTimes:null,prayerHijri:null,prayerDate:null
+});
+
+let db=load(),page='home',taskFilter='all',catFilter='all',deferredPrompt=null;
+
+function load(){
+  try{
+    let d=JSON.parse(localStorage.getItem('tazkiyahDynamicDB'));
+    if(!d){
+      // Migrate old v1/v2 data if present
+      let old=JSON.parse(localStorage.getItem('tazkiyahDB')||'null');
+      d=fresh();
+      if(old){
+        if(old.diary)d.diary=old.diary;
+        if(old.finance)d.finance=old.finance;
+        if(old.settings)d.settings=old.settings;
+        if(old.prayerSettings&&LOCATIONS[old.prayerSettings.district])d.prayerSettings=old.prayerSettings;
+      }
+      localStorage.setItem('tazkiyahDynamicDB',JSON.stringify(d));
+    }
+    if(!Array.isArray(d.tasks))d.tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));
+    if(!d.prayerSettings||!LOCATIONS[d.prayerSettings.district])d.prayerSettings=fresh().prayerSettings;
+    return d;
+  }catch(e){return fresh()}
+}
+function save(){localStorage.setItem('tazkiyahDynamicDB',JSON.stringify(db))}
+function day(dt=today()){return db.days[dt]||(db.days[dt]={checks:{},prayers:{},reflection:{}})}
 function lang(){return db.settings.lang==='en'}
 function t(b,e){return lang()?e:b}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function prayerCount(d=day()){return Object.values(d.prayers||{}).filter(Boolean).length}
-function groupScore(gi,d=day()){if(gi===0){let n=prayerCount(d)*2;groups[0].items.slice(1).forEach((it,idx)=>{if(d.checks?.['0-'+(idx+1)])n+=it[2]});return n}return groups[gi].items.reduce((n,it,ii)=>n+(d.checks?.[gi+'-'+ii]?it[2]:0),0)}
-function score(){return groups.reduce((n,g,gi)=>n+groupScore(gi),0)}
-function applyTheme(){document.documentElement.dataset.theme=db.settings.theme}
-function renderTabs(){$('#tabs').innerHTML=nav.map(([id,ic,b,e])=>`<button class="tab ${page===id?'active':''}" data-page="${id}">${ic} ${t(b,e)}</button>`).join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()})}
-function render(){applyTheme();$('#langBtn').textContent=lang()?'EN':'বাংলা';$('#themeBtn').textContent=db.settings.theme==='dark'?'☀':'☾';$('#appTitle').textContent=t('আমার আত্মশুদ্ধি','My Tazkiyah');renderTabs();let v=$('#view');({home:home,tracker:tracker,learn:learn,diary:diary,finance:finance,reports:reports,settings:settings}[page]||home)(v)}
-function home(v){let s=score();let todayPr=prayerCount();v.innerHTML=`<div class="card hero"><div class="muted">${t('আজকের অগ্রগতি','TODAY’S PROGRESS')} · ${today()}</div><div class="scoreline"><div><div class="score">${s}<span style="font-size:17px">/100</span></div><div>${s>=90?t('অসাধারণ!','Excellent!'):s>=80?t('খুব ভালো!','Very good!'):s>=60?t('ভালো অগ্রগতি','Good progress'):t('ধীরে ধীরে এগিয়ে চলো','Keep moving forward')}</div></div><div style="font-size:42px">🌿</div></div><div class="progress"><i style="width:${s}%"></i></div><div class="muted">${t('আজকের অভ্যাসগুলো সম্পন্ন করে অগ্রগতি রেকর্ড করো।','Complete today’s habits to record your progress.')}</div></div>
-<div class="grid">${groups.map((g,i)=>{let n=groupScore(i);return `<button type="button" class="metric metric-button" data-group="${i}" aria-label="${t(g.bn,g.en)}"><span class="smallmuted">${t(g.bn,g.en)}　↗</span><b>${n}/${[30,25,15,15,15][i]}</b></button>`}).join('')}</div>
-<div class="card" id="prayerTimesCard"><div class="sectionhead"><h2>${t('নামাজের সময়সূচি','Prayer times')}</h2><span class="pill" id="prayerCity">${esc(db.prayerSettings?.city||'')}</span></div><div id="prayerTimesContent"><p class="muted">${t('নামাজের সময় লোড হচ্ছে…','Loading prayer times…')}</p></div><button class="btn small" type="button" onclick="go('settings')">${t('লোকেশন ও সময় সেটিংস','Location & time settings')}</button></div>
-<div class="card"><div class="sectionhead"><h2>${t('আজকের নামাজ','Today’s prayers')}</h2><span class="pill">${todayPr}/5</span></div>${['ফজর','যোহর','আসর','মাগরিব','এশা'].map((p,i)=>`<div class="task"><input type="checkbox" data-prayer="${i}" ${day().prayers[i]?'checked':''}><label>${t(p,['Fajr','Dhuhr','Asr','Maghrib','Isha'][i])}</label></div>`).join('')}<button class="btn small" onclick="go('tracker')">${t('সম্পূর্ণ ট্র্যাকার দেখো','Open full tracker')} →</button></div>
-<div class="card"><h2>${t('আজকের স্মরণ','A reminder for today')}</h2><p class="quote">${t('নিশ্চয়ই আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে।','Surely in the remembrance of Allah do hearts find comfort.')}</p><div class="smallmuted">${t('সূরা আর-রাদ, ১৩:২৮ · অর্থের ভাবানুবাদ','Quran 13:28 · translation of meaning')}</div></div>`;
-v.querySelectorAll('[data-prayer]').forEach(x=>x.onchange=()=>{day().prayers[x.dataset.prayer]=x.checked;save();render()});v.querySelectorAll('[data-group]').forEach(x=>x.onclick=()=>{selectedGroup=Number(x.dataset.group);page='tracker';render()});renderPrayerTimesCard(v)}
+function toast(msg){let el=document.createElement('div');el.className='toast';el.textContent=msg;$('#toastRoot').appendChild(el);setTimeout(()=>el.remove(),2400)}
 
+/* Dynamic Active Tasks for Today (Daily tasks + Active One-time tasks that aren't completed on a previous day) */
+function getActiveTasks(dt=today()){
+  return db.tasks.filter(tk=>{
+    if(tk.type==='daily')return true;
+    // One-time task: show if created on or before dt, and not completed on an earlier date
+    if(tk.createdDate && tk.createdDate > dt)return false;
+    if(tk.completedDate && tk.completedDate < dt)return false;
+    return true;
+  }).sort((a,b)=>{
+    const pRank={high:0,med:1,low:2};
+    let da=!!day(dt).checks[a.id], db2=!!day(dt).checks[b.id];
+    if(da!==db2)return da?1:-1;
+    if(pRank[a.priority]!==pRank[b.priority])return pRank[a.priority]-pRank[b.priority];
+    return (a.time||'99:99').localeCompare(b.time||'99:99');
+  });
+}
+
+function prayerCount(d=day()){return Object.values(d.prayers||{}).filter(Boolean).length}
+
+function calcProgress(dt=today()){
+  let d=day(dt),active=getActiveTasks(dt);
+  let prayerPts=prayerCount(d)*3; // 5 prayers * 3 = 15 pts
+  let taskMax=active.reduce((s,tk)=>s+(Number(tk.pts)||5),0);
+  let taskGot=active.reduce((s,tk)=>s+(d.checks[tk.id]?(Number(tk.pts)||5):0),0);
+  let totalMax=15+taskMax;
+  let totalGot=prayerPts+taskGot;
+  let pct=totalMax?Math.round((totalGot/totalMax)*100):0;
+  return {got:totalGot,max:totalMax,pct,doneCount:active.filter(tk=>d.checks[tk.id]).length,totalCount:active.length};
+}
+
+function calcStreak(){
+  let streak=0,d=new Date();
+  for(let i=0;i<365;i++){
+    let k=d.toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
+    let p=calcProgress(k);
+    if(p.pct>=75){streak++;d.setDate(d.getDate()-1)}
+    else if(i===0){d.setDate(d.getDate()-1)} // today still in progress
+    else break;
+  }
+  return streak;
+}
+
+function toggleTask(id){
+  let d=day(),tk=db.tasks.find(x=>x.id===id);
+  if(!tk)return;
+  let nextState=!d.checks[id];
+  d.checks[id]=nextState;
+  if(tk.type==='once'){
+    tk.completedDate=nextState?today():null;
+  }
+  save();
+  if(nextState)toast(t('চমৎকার! কাজটি সম্পন্ন হয়েছে ✓','Great! Task completed ✓'));
+  render();
+}
+
+/* Location Helpers */
+function locationLabel(){
+  let cfg=db.prayerSettings||fresh().prayerSettings;
+  let dist=LOCATIONS[cfg.district]||LOCATIONS.Kushtia;
+  let th=dist.thanas.find(x=>x.en===cfg.thana)||dist.thanas[0];
+  return `${t(th.bn,th.en)}, ${t(dist.bn,dist.en)}`;
+}
+async function applyLocation(distKey,thanaEn,showMsg=false){
+  let dist=LOCATIONS[distKey]||LOCATIONS.Kushtia;
+  let th=dist.thanas.find(x=>x.en===thanaEn)||dist.thanas[0];
+  db.prayerSettings.district=dist.en;db.prayerSettings.thana=th.en;
+  db.prayerSettings.lat=th.lat;db.prayerSettings.lon=th.lon;
+  db.prayerDate=null;save();
+  await fetchPrayerTimes(showMsg);
+}
+
+/* Navigation & Main Render */
+function applyTheme(){document.documentElement.dataset.theme=db.settings.theme}
+function renderBottomNav(){
+  $('#bottomNav').innerHTML=NAV_ITEMS.map(([id,ic,b,e])=>`
+    <button class="nav-item ${page===id?'active':''}" data-page="${id}">
+      <span>${ic}</span><span>${t(b,e)}</span>
+    </button>`).join('');
+  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+}
+
+function render(){
+  applyTheme();
+  $('#langBtn').textContent=lang()?'EN':'বাংলা';
+  $('#themeBtn').textContent=db.settings.theme==='dark'?'☀':'☾';
+  $('#appTitle').textContent=t('আমার আত্মশুদ্ধি','My Tazkiyah');
+  $('#streakBadge').textContent=`🔥 ${calcStreak()} ${t('দিন','d')}`;
+  renderBottomNav();
+  let v=$('#view');
+  ({home,tasks,diary,finance,reports,settings}[page]||home)(v);
+}
+
+/* 1. HOME VIEW */
+function home(v){
+  let pr=calcProgress(),todayPr=prayerCount(),cfg=db.prayerSettings||fresh().prayerSettings;
+  let distObj=LOCATIONS[cfg.district]||LOCATIONS.Kushtia;
+  let hijriStr=db.prayerHijri?` · ${db.prayerHijri.day} ${db.prayerHijri.month?.en||''} ${db.prayerHijri.year} AH`:'';
+  let active=getActiveTasks();
+  let topPending=active.filter(tk=>!day().checks[tk.id]).slice(0,4);
+
+  v.innerHTML=`
+  <div class="card hero">
+    <div class="muted" id="heroDateLine">${today()}${hijriStr}</div>
+    <div class="scoreline">
+      <div>
+        <div class="score">${pr.pct}<span>%</span></div>
+        <div style="font-weight:600;margin-top:4px">${pr.pct>=90?t('মাশাআল্লাহ! অসাধারণ দিন','MashaAllah! Outstanding'):pr.pct>=70?t('খুব ভালো অগ্রগতি চলছে','Great momentum today'):t('ছোট পদক্ষেপে এগিয়ে চলো','Keep moving step by step')}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:22px;font-weight:800">${pr.doneCount}/${pr.totalCount}</div>
+        <div class="muted">${t('টাস্ক সম্পন্ন','Tasks done')}</div>
+      </div>
+    </div>
+    <div class="progress"><i style="width:${pr.pct}%"></i></div>
+    <div class="muted">${t('মোট পয়েন্ট','Total Score')}: <b>${pr.got}/${pr.max}</b> · ${t('নামাজ','Prayers')}: <b>${todayPr}/5</b></div>
+  </div>
+
+  <div class="card" id="prayerTimesCard">
+    <div class="sectionhead"><h2>🕌 ${t('নামাজের সময়সূচি','Prayer Times')}</h2><span class="pill" id="prayerCity">${esc(locationLabel())}</span></div>
+    <div class="locbox">
+      <div class="row">
+        <select class="field" id="quickDistrict" style="margin:0">${Object.values(LOCATIONS).map(d=>`<option value="${d.en}" ${d.en===distObj.en?'selected':''}>${t(d.bn,d.en)}</option>`).join('')}</select>
+        <select class="field" id="quickThana" style="margin:0">${distObj.thanas.map(th=>`<option value="${th.en}" ${th.en===cfg.thana?'selected':''}>${t(th.bn,th.en)}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div id="prayerTimesContent"><p class="muted">${t('সময় লোড হচ্ছে…','Loading timings…')}</p></div>
+  </div>
+
+  <div class="card">
+    <div class="sectionhead"><h2>🤲 ${t('আজকের ৫ ওয়াক্ত নামাজ','Today’s 5 Prayers')}</h2><span class="pill">${todayPr}/5</span></div>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px">
+      ${['ফজর','যোহর','আসর','মাগরিব','এশা'].map((p,i)=>{
+        let chk=!!day().prayers[i];
+        return `<button type="button" data-prayer="${i}" style="border:1px solid ${chk?'var(--green)':'var(--line)'};background:${chk?'var(--green-soft)':'var(--bg)'};color:${chk?'var(--green)':'var(--ink)'};border-radius:14px;padding:10px 4px;text-align:center;font-weight:700;font-size:12.5px">
+          <div style="font-size:16px;margin-bottom:2px">${chk?'✅':'⬜'}</div>
+          ${t(p,['Fajr','Dhuhr','Asr','Maghrib','Isha'][i])}
+        </button>`;
+      }).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sectionhead">
+      <h2>⚡ ${t('জরুরি বাকি কাজসমূহ','Up Next (Pending)')}</h2>
+      <button class="btn small" onclick="go('tasks')">${t('সব দেখো','All Tasks')} →</button>
+    </div>
+    ${topPending.length?topPending.map(tk=>renderTodoCard(tk)).join(''):`<div class="empty">🎉 ${t('আজকের সব টাস্ক সম্পন্ন হয়েছে!','All tasks completed for today!')}</div>`}
+  </div>
+
+  <div class="grid">
+    ${CATEGORIES.slice(0,4).map(c=>{
+      let list=active.filter(tk=>tk.cat===c.id);
+      let done=list.filter(tk=>day().checks[tk.id]).length;
+      let pct=list.length?Math.round((done/list.length)*100):0;
+      return `<button type="button" class="metric metric-button" data-jump-cat="${c.id}">
+        <span class="smallmuted">${t(c.bn,c.en)}</span>
+        <b>${done}/${list.length}</b>
+        <div class="mini-bar"><i style="width:${pct}%"></i></div>
+      </button>`;
+    }).join('')}
+  </div>`;
+
+  v.querySelectorAll('[data-prayer]').forEach(x=>x.onclick=()=>{day().prayers[x.dataset.prayer]=!day().prayers[x.dataset.prayer];save();render()});
+  v.querySelectorAll('[data-jump-cat]').forEach(x=>x.onclick=()=>{catFilter=x.dataset.jumpCat;page='tasks';render()});
+  bindTodoEvents(v);
+
+  const qDist=$('#quickDistrict'),qThana=$('#quickThana');
+  qDist.onchange=async()=>{
+    let dObj=LOCATIONS[qDist.value]||LOCATIONS.Kushtia;
+    qThana.innerHTML=dObj.thanas.map(th=>`<option value="${th.en}">${t(th.bn,th.en)}</option>`).join('');
+    await applyLocation(dObj.en,dObj.thanas[0].en,false);
+    $('#prayerCity').textContent=locationLabel();
+  };
+  qThana.onchange=async()=>{
+    await applyLocation(qDist.value,qThana.value,false);
+    $('#prayerCity').textContent=locationLabel();
+  };
+  renderPrayerTimesCard(v);
+}
+
+/* 2. DYNAMIC TO-DO LIST VIEW */
+function renderTodoCard(tk){
+  let checked=!!day().checks[tk.id];
+  let catObj=CATEGORIES.find(c=>c.id===tk.cat)||CATEGORIES[4];
+  let pLabel={high:t('জরুরি','High'),med:t('মাঝারি','Med'),low:t('সাধারণ','Low')}[tk.priority||'med'];
+  let pClass={high:'p-high',med:'p-med',low:'p-low'}[tk.priority||'med'];
+  let subs=tk.subtasks||[];
+  return `
+  <div class="todo-card ${checked?'done':''}">
+    <div class="todo-main">
+      <button type="button" class="chk ${checked?'checked':''}" data-toggle="${tk.id}">${checked?'✓':''}</button>
+      <div class="todo-body">
+        <div class="todo-title">${esc(lang()?(tk.en||tk.bn):(tk.bn||tk.en))}</div>
+        <div class="todo-meta">
+          <span class="badge ${pClass}">${pLabel}</span>
+          <span class="badge tag-cat">${t(catObj.bn,catObj.en)}</span>
+          ${tk.time?`<span class="badge tag-time">⏰ ${esc(tk.time)}</span>`:''}
+          <span class="badge tag-cat">${tk.type==='once'?t('এককালীন','One-time'):t('দৈনিক','Daily')} · ${tk.pts} pts</span>
+        </div>
+      </div>
+      <div class="todo-actions">
+        <button type="button" class="icon-mini" data-edit="${tk.id}" title="Edit">✎</button>
+        <button type="button" class="icon-mini" data-del="${tk.id}" title="Delete">🗑</button>
+      </div>
+    </div>
+    ${subs.length?`<div class="subtasks">${subs.map((st,si)=>`
+      <label class="sub-item ${st.done?'sub-done':''}">
+        <input type="checkbox" data-sub="${tk.id}:${si}" ${st.done?'checked':''}>
+        <span>${esc(st.text)}</span>
+      </label>`).join('')}</div>`:''}
+  </div>`;
+}
+
+function bindTodoEvents(root){
+  root.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>toggleTask(b.dataset.toggle));
+  root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openTaskModal(b.dataset.edit));
+  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    if(confirm(t('এই টাস্কটি স্থায়ীভাবে মুছে ফেলবে?','Delete this task permanently?'))){
+      db.tasks=db.tasks.filter(x=>x.id!==b.dataset.del);
+      save();toast(t('টাস্ক মুছে ফেলা হয়েছে','Task deleted'));render();
+    }
+  });
+  root.querySelectorAll('[data-sub]').forEach(cb=>cb.onchange=()=>{
+    let [tid,idx]=cb.dataset.sub.split(':');
+    let tk=db.tasks.find(x=>x.id===tid);
+    if(tk&&tk.subtasks[idx]){tk.subtasks[idx].done=cb.checked;save();render()}
+  });
+}
+
+function tasks(v){
+  let active=getActiveTasks();
+  let filtered=active.filter(tk=>{
+    let done=!!day().checks[tk.id];
+    if(taskFilter==='pending'&&done)return false;
+    if(taskFilter==='done'&&!done)return false;
+    if(taskFilter==='high'&&tk.priority!=='high')return false;
+    if(catFilter!=='all'&&tk.cat!==catFilter)return false;
+    return true;
+  });
+
+  v.innerHTML=`
+  <div class="card">
+    <div class="sectionhead">
+      <h2>☑ ${t('ডায়নামিক টু-ডু লিস্ট','Dynamic To-Do List')}</h2>
+      <button class="btn primary small" onclick="openTaskModal()">+ ${t('নতুন কাজ','New Task')}</button>
+    </div>
+    <div class="filter-bar">
+      ${[['all','সব','All'],['pending','বাকি আছে','Pending'],['high','জরুরি','High Priority'],['done','সম্পন্ন','Completed']].map(([id,b,e])=>`
+        <button class="chip ${taskFilter===id?'active':''}" data-tfilter="${id}">${t(b,e)}</button>`).join('')}
+    </div>
+    <select class="field" id="catSelect" style="margin:0">
+      <option value="all">${t('সব ক্যাটাগরি','All Categories')}</option>
+      ${CATEGORIES.map(c=>`<option value="${c.id}" ${catFilter===c.id?'selected':''}>${t(c.bn,c.en)}</option>`).join('')}
+    </select>
+  </div>
+
+  <div>
+    ${filtered.length?filtered.map(tk=>renderTodoCard(tk)).join(''):`<div class="card empty">${t('এই ফিল্টারে কোনো কাজ পাওয়া যায়নি। নিচের + বাটনে চাপ দিয়ে নতুন কাজ যোগ করো!','No tasks match this filter. Tap + to add a new task!')}</div>`}
+  </div>
+
+  <div class="card">
+    <h3>🌙 ${t('দিনশেষের আত্মপর্যালোচনা','End-of-Day Reflection')}</h3>
+    ${[['good','আজ কী ভালো কাজ করেছি?','What good did I do today?'],['mistake','আজ কী ভুল করেছি?','What mistake did I make today?'],['tomorrow','আগামীকালের প্রধান লক্ষ্য কী?','Main focus for tomorrow?']].map(([k,b,e])=>`
+      <label class="smallmuted">${t(b,e)}</label>
+      <textarea class="field" rows="2" data-reflect="${k}" placeholder="${t('লিখো…','Write here…')}">${esc(day().reflection[k]||'')}</textarea>`).join('')}
+    <button class="btn primary" id="saveReflect">${t('সংরক্ষণ করো','Save Reflection')}</button>
+  </div>`;
+
+  v.querySelectorAll('[data-tfilter]').forEach(b=>b.onclick=()=>{taskFilter=b.dataset.tfilter;render()});
+  $('#catSelect').onchange=e=>{catFilter=e.target.value;render()};
+  bindTodoEvents(v);
+  $('#saveReflect').onclick=()=>{v.querySelectorAll('[data-reflect]').forEach(x=>day().reflection[x.dataset.reflect]=x.value);save();toast(t('আত্মপর্যালোচনা সংরক্ষিত হয়েছে','Reflection saved'))};
+}
+
+/* Modal for Adding / Editing Tasks + Subtasks */
+function openTaskModal(editId=null){
+  let tk=editId?db.tasks.find(x=>x.id===editId):null;
+  let subs=tk?JSON.parse(JSON.stringify(tk.subtasks||[])):[];
+  const renderModal=()=>{
+    $('#modalRoot').innerHTML=`
+    <div class="modal-backdrop" id="mBackdrop">
+      <div class="modal">
+        <div class="sectionhead">
+          <h3>${tk?t('টাস্ক এডিট করো','Edit Task'):t('নতুন টাস্ক যোগ করো','Add New Task')}</h3>
+          <button class="icon-mini" id="closeModal">✕</button>
+        </div>
+        <label class="smallmuted">${t('কাজের নাম (বাংলা বা ইংরেজি)','Task Title')}</label>
+        <input class="field" id="mTitle" value="${esc(tk?(tk.bn||tk.en):'')}" placeholder="${t('যেমন: সকাল ১০টায় মিটিং / সূরা মুলক তিলাওয়াত','e.g. Client call at 10 AM')}">
+        <div class="row">
+          <div>
+            <label class="smallmuted">${t('ক্যাটাগরি','Category')}</label>
+            <select class="field" id="mCat">${CATEGORIES.map(c=>`<option value="${c.id}" ${(tk?.cat||'personal')===c.id?'selected':''}>${t(c.bn,c.en)}</option>`).join('')}</select>
+          </div>
+          <div>
+            <label class="smallmuted">${t('ধরন','Repeat')}</label>
+            <select class="field" id="mType">
+              <option value="once" ${(tk?.type||'once')==='once'?'selected':''}>${t('এককালীন (One-Time)','One-Time')}</option>
+              <option value="daily" ${tk?.type==='daily'?'selected':''}>${t('প্রতিদিন (Daily)','Daily')}</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="smallmuted">${t('গুরুত্ব (Priority)','Priority')}</label>
+            <select class="field" id="mPrio">
+              <option value="high" ${(tk?.priority||'med')==='high'?'selected':''}>🔴 ${t('জরুরি (High)','High')}</option>
+              <option value="med" ${(tk?.priority||'med')==='med'?'selected':''}>🟡 ${t('মাঝারি (Medium)','Medium')}</option>
+              <option value="low" ${(tk?.priority||'med')==='low'?'selected':''}>🔵 ${t('সাধারণ (Low)','Low')}</option>
+            </select>
+          </div>
+          <div>
+            <label class="smallmuted">${t('সময় (ঐচ্ছিক)','Time (Optional)')}</label>
+            <input type="time" class="field" id="mTime" value="${esc(tk?.time||'')}">
+          </div>
+          <div style="max-width:85px">
+            <label class="smallmuted">${t('পয়েন্ট','Pts')}</label>
+            <input type="number" class="field" id="mPts" min="1" max="50" value="${tk?.pts||5}">
+          </div>
+        </div>
+
+        <label class="smallmuted">${t('সাব-টাস্ক / চেকলিস্ট (ঐচ্ছিক)','Sub-tasks / Checklist')}</label>
+        <div id="subList">${subs.map((s,i)=>`
+          <div class="row" style="margin-bottom:6px">
+            <input class="field" style="margin:0" value="${esc(s.text)}" data-sub-edit="${i}">
+            <button type="button" class="btn small danger" data-sub-rm="${i}">✕</button>
+          </div>`).join('')}
+        </div>
+        <div class="row">
+          <input class="field" id="newSubInput" style="margin:0" placeholder="${t('ছোট ধাপ যোগ করো…','Add a step…')}">
+          <button type="button" class="btn small" id="addSubBtn">+ ${t('ধাপ','Step')}</button>
+        </div>
+
+        <div class="row" style="margin-top:16px">
+          <button type="button" class="btn" style="flex:1" id="cancelModal">${t('বাতিল','Cancel')}</button>
+          <button type="button" class="btn primary" style="flex:2" id="saveTaskBtn">${t('সংরক্ষণ করো','Save Task')}</button>
+        </div>
+      </div>
+    </div>`;
+
+    $('#closeModal').onclick=$('#cancelModal').onclick=()=>{$('#modalRoot').innerHTML=''};
+    $('#mBackdrop').onclick=e=>{if(e.target.id==='mBackdrop')$('#modalRoot').innerHTML=''};
+    $('#addSubBtn').onclick=()=>{
+      let v=$('#newSubInput').value.trim();if(!v)return;
+      subs.push({text:v,done:false});renderModal();
+    };
+    document.querySelectorAll('[data-sub-edit]').forEach(inp=>inp.oninput=()=>subs[inp.dataset.subEdit].text=inp.value);
+    document.querySelectorAll('[data-sub-rm]').forEach(btn=>btn.onclick=()=>{subs.splice(+btn.dataset.subRm,1);renderModal()});
+
+    $('#saveTaskBtn').onclick=()=>{
+      let title=$('#mTitle').value.trim();
+      if(!title)return toast(t('কাজের নাম লিখো','Enter a task title'));
+      let payload={
+        id:tk?tk.id:('t_'+Date.now()),
+        bn:title,en:title,
+        cat:$('#mCat').value,
+        type:$('#mType').value,
+        priority:$('#mPrio').value,
+        time:$('#mTime').value,
+        pts:Math.max(1,Number($('#mPts').value)||5),
+        subtasks:subs.filter(s=>s.text.trim()),
+        createdDate:tk?.createdDate||today(),
+        completedDate:tk?.completedDate||null
+      };
+      if(tk){Object.assign(tk,payload)}else{db.tasks.unshift(payload)}
+      save();$('#modalRoot').innerHTML='';toast(t('টাস্ক সংরক্ষিত হয়েছে ✓','Task saved ✓'));render();
+    };
+  };
+  renderModal();
+}
+
+/* Prayer Times Engine */
 const PRAYER_KEYS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
 const PRAYER_BN=['ফজর','যোহর','আসর','মাগরিব','এশা'];
-function prayerDateKey(){return new Date().toLocaleDateString('en-CA')}
+function prayerDateKey(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})}
 function fmtPrayerTime(x){if(!x)return '--:--';let m=String(x).match(/(\d{1,2}):(\d{2})/);if(!m)return '--:--';let h=+m[1],mi=m[2],amp=h>=12?'PM':'AM';return `${String(h%12||12).padStart(2,'0')}:${mi} ${amp}`}
 function parsePrayerMins(x){let m=String(x||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+(+m[2]):-1}
 function getPrayerData(){return db.prayerTimes&&db.prayerDate===prayerDateKey()?db.prayerTimes:null}
-function renderPrayerTimesCard(v){let box=v.querySelector('#prayerTimesContent');if(!box)return;let data=getPrayerData();if(!data){box.innerHTML=`<p class="muted">${t('সময় জানতে সেটিংসে শহর নির্বাচন করে সময়সূচি আপডেট করো।','Choose your city in Settings and update the timetable.')}</p>`;fetchPrayerTimes(false);return}
- let now=new Date(),mins=now.getHours()*60+now.getMinutes(),items=PRAYER_KEYS.map((k,i)=>({key:k,name:t(PRAYER_BN[i],['Fajr','Dhuhr','Asr','Maghrib','Isha'][i]),mins:parsePrayerMins(data[k]),time:fmtPrayerTime(data[k])})).filter(x=>x.mins>=0);
- let next=items.find(x=>x.mins>mins)||items[0],nextM=next?(next.mins>mins?next.mins:next.mins+1440):0,delta=nextM-mins;
- let sunriseM=parsePrayerMins(data.Sunrise),current=null;for(let i=0;i<items.length;i++){let a=items[i].mins,b=i===0?sunriseM:(items[i+1]?.mins??(items[0]?.mins??0)+1440);if(mins>=a&&mins<b)current=items[i]}
- let ends=items.map((x,i)=>i===0?data.Sunrise:(items[i+1]?.time||items[0]?.time)),currentEnd=current?fmtPrayerTime(current===items[0]?data.Sunrise:(items[items.indexOf(current)+1]?.time||items[0]?.time)):'';
- box.innerHTML=`<div class="metric" style="margin:10px 0"><div class="smallmuted">${t('পরবর্তী ওয়াক্ত','Next prayer')}</div><b>${next?next.name:'—'}</b><div class="muted">${next?next.time:''} · ${t('বাকি','in')} ${Math.floor(delta/60)} ${t('ঘণ্টা','h')} ${delta%60} ${t('মিনিট','min')}</div></div><div class="smallmuted">${t('বর্তমান ওয়াক্ত','Current prayer')}: ${current?current.name+' · '+t('শেষ হবে','ends')+' '+currentEnd:t('এখন কোনো ওয়াক্তের সময়সীমা নেই','No prayer window at this moment')}</div><div class="smallmuted" style="margin:5px 0 9px">${t('সূর্যোদয়','Sunrise')}: ${fmtPrayerTime(data.Sunrise)}</div>${items.map((x,i)=>`<div class="listitem" style="display:flex;justify-content:space-between"><span>${x.name}</span><b>${x.time} – ${fmtPrayerTime(ends[i])}</b></div>`).join('')}<div class="smallmuted" style="margin-top:8px">${t('হিসাব: Karachi method · Hanafi Asr','Calculation: Karachi method · Hanafi Asr')} · ${t('তারিখ','Date')}: ${prayerDateKey()}</div>`;
-}
-async function fetchPrayerTimes(showMsg=true){let cfg=db.prayerSettings||{city:'',country:'Bangladesh',method:1,school:1};if(!cfg.city)return;let box=document.querySelector('#prayerTimesContent');if(box&&showMsg)box.innerHTML=`<p class="muted">${t('সময়সূচি আপডেট হচ্ছে…','Updating prayer times…')}</p>`;
- try{let date=new Date(),d=String(date.getDate()).padStart(2,'0')+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+date.getFullYear();let url=`https://api.aladhan.com/v1/timingsByCity/${d}?city=${encodeURIComponent(cfg.city)}&country=${encodeURIComponent(cfg.country||'Bangladesh')}&method=${cfg.method||1}&school=${cfg.school??1}`;let r=await fetch(url);if(!r.ok)throw Error('network');let j=await r.json();if(j.code!==200||!j.data?.timings)throw Error('data');db.prayerTimes=j.data.timings;db.prayerDate=prayerDateKey();save();let v=document.querySelector('#view');if(page==='home'&&v)renderPrayerTimesCard(v);if(showMsg)alert(t('নামাজের সময়সূচি আপডেট হয়েছে।','Prayer timetable updated.'))}
- catch(e){if(box)box.innerHTML=`<p class="muted">${t('সময় আনতে ইন্টারনেট সংযোগ প্রয়োজন। শহরের নাম ঠিক আছে কি না দেখো।','Internet is required. Check that the city name is correct.')}</p>`}
-}
-function prayerReminderCheck(){let cfg=db.prayerSettings||{};if(!cfg.notify||!('Notification'in window)||Notification.permission!=='granted')return;let data=getPrayerData();if(!data)return;let now=new Date(),mins=now.getHours()*60+now.getMinutes(),date=prayerDateKey();PRAYER_KEYS.forEach((k,i)=>{let pm=parsePrayerMins(data[k]);if(pm<0)return;let before=pm-(Number(cfg.minutes)||10);[{at:before,type:'before'},{at:pm,type:'start'}].forEach(x=>{if(mins===x.at){let id=`${date}-${k}-${x.type}`;if(localStorage.getItem('prayerReminder-'+id))return;let body=x.type==='before'?`${PRAYER_BN[i]} ${cfg.minutes||10} মিনিট পর শুরু হবে।`:`${PRAYER_BN[i]}-এর ওয়াক্ত শুরু হয়েছে।`;new Notification('আমার আত্মশুদ্ধি',{body});localStorage.setItem('prayerReminder-'+id,'1')}})})}
 
-function tracker(v){let visibleGroups=selectedGroup===null?groups.map((g,gi)=>({g,gi})):[{g:groups[selectedGroup],gi:selectedGroup}];v.innerHTML=`<div class="card"><div class="sectionhead"><h2>${t('দৈনিক আত্মশুদ্ধি ট্র্যাকার','Daily growth tracker')}</h2><span class="pill">${score()}/100</span></div><p class="muted">${t('শুধু সত্যিই সম্পন্ন হলে টিক দাও। স্কোর আত্মমূল্যায়নের সহায়ক, ইবাদতের মর্যাদার মাপকাঠি নয়।','Tick only when genuinely completed. This score is for self-review, not a measure of spiritual worth.')}</p>${selectedGroup!==null?`<button type="button" class="btn small" id="allGroups">← ${t('সব বিভাগ দেখো','Show all categories')}</button>`:''}</div>`+visibleGroups.map(({g,gi})=>`<div class="card group"><div class="sectionhead"><h3>${t(g.bn,g.en)}</h3><span class="pill">${groupScore(gi)}/${[30,25,15,15,15][gi]}</span></div>${g.items.map((it,ii)=>gi===0&&ii===0?`<div class="task" style="display:block"><div class="sectionhead"><b>${t('পাঁচ ওয়াক্ত নামাজ','Five daily prayers')}</b><span class="points">${prayerCount()}/5 · ${prayerCount()*2}/10</span></div>${['ফজর','যোহর','আসর','মাগরিব','এশা'].map((p,i)=>`<div class="task"><input type="checkbox" data-prayer="${i}" ${day().prayers[i]?'checked':''}><label>${t(p,['Fajr','Dhuhr','Asr','Maghrib','Isha'][i])}</label><span class="points">2 ${t('নম্বর','pts')}</span></div>`).join('')}</div>`:`<div class="task"><input type="checkbox" data-check="${gi}-${ii}" ${day().checks[gi+'-'+ii]?'checked':''}><label>${t(it[0],it[1])}</label><span class="points">${it[2]} ${t('নম্বর','pts')}</span></div>`).join('')}</div>`).join('')+`<div class="card"><h3>${t('দিনশেষের আত্মপর্যালোচনা','End-of-day reflection')}</h3>${[['good','আজ কী ভালো কাজ করেছি?','What good did I do today?'],['mistake','আজ কী ভুল করেছি?','What mistake did I make today?'],['hurt','আমার কারণে কেউ কষ্ট পেয়েছে কি?','Did I hurt anyone?'],['learned','আজ কী শিখেছি?','What did I learn today?'],['tomorrow','আগামীকাল কী সংশোধন করব?','What will I improve tomorrow?']].map(([k,b,e])=>`<label>${t(b,e)}</label><textarea class="field" rows="2" data-reflect="${k}" placeholder="${t('এখানে লিখো…','Write here…')}">${esc(day().reflection[k]||'')}</textarea>`).join('')}<button class="btn primary" id="saveReflect">${t('আত্মপর্যালোচনা সংরক্ষণ','Save reflection')}</button></div>`;
-if(selectedGroup!==null)$('#allGroups').onclick=()=>{selectedGroup=null;render()};
-v.querySelectorAll('[data-check]').forEach(x=>x.onchange=()=>{day().checks[x.dataset.check]=x.checked;save();render()});v.querySelectorAll('[data-prayer]').forEach(x=>x.onchange=()=>{day().prayers[x.dataset.prayer]=x.checked;save();render()});$('#saveReflect').onclick=()=>{v.querySelectorAll('[data-reflect]').forEach(x=>day().reflection[x.dataset.reflect]=x.value);save();alert(t('সংরক্ষণ হয়েছে','Saved'))}}
-function learn(v){let items=[['কোরআন: সূরা আর-রাদ ১৩:২৮','Quran: Surah Ar-Ra’d 13:28','নিশ্চয়ই আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে।','Surely in the remembrance of Allah do hearts find comfort.','প্রতিদিন যিকির ও দোয়ার জন্য নির্দিষ্ট সময় রাখো।','Set aside a regular time for dhikr and dua.'],['কোরআন: সূরা আল-আসর ১০৩:১–৩','Quran: Surah Al-‘Asr 103:1–3','সময়, ঈমান, সৎকাজ ও সত্যের উপদেশের গুরুত্ব স্মরণ করায়।','A reminder of time, faith, righteous deeds and encouraging truth.','সময়কে মূল্য দাও এবং ভালো কাজে ব্যবহার করো।','Value time and use it for good.'],['হাদিস: সহিহ বুখারি ও মুসলিম','Hadith: Sahih al-Bukhari and Sahih Muslim','প্রকৃত শক্তিশালী সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।','The truly strong person controls themselves when angry.','রাগের মুহূর্তে থামো, নীরব হও এবং শান্ত হও।','Pause, stay silent and calm yourself when angry.']];v.innerHTML=`<div class="card"><h2>${t('কোরআন ও হাদিস থেকে শেখা','Quran & Hadith learning')}</h2><p class="muted">${t('সংক্ষিপ্ত স্মরণিকা। উদ্ধৃতি ও অনুবাদ শেখার সুবিধার্থে সংক্ষেপে দেওয়া; বিস্তারিত তাফসির ও হাদিসের নির্ভরযোগ্য গ্রন্থ দেখে শিখবে।','Short reminders for learning. Consult reliable tafsir and hadith collections for full context.')}</p></div>`+items.map(a=>`<div class="card"><span class="pill">${t('শিক্ষা','LESSON')}</span><h3>${t(a[0],a[1])}</h3><p class="quote">${t(a[2],a[3])}</p><p>${t(a[4],a[5])}</p></div>`).join('')}
-function diary(v){v.innerHTML=`<div class="card"><h2>${t('ব্যক্তিগত ডায়েরি','Personal diary')}</h2><label>${t('আজকের ভাবনা','Today’s thoughts')}</label><textarea id="diaryText" class="field" rows="5" placeholder="${t('নিজের অনুভূতি, উপলব্ধি বা শিক্ষা লিখো…','Write your thoughts, feelings or lessons…')}"></textarea><button class="btn primary" id="addDiary">${t('ডায়েরিতে সংরক্ষণ','Save diary entry')}</button></div><div class="card"><h3>${t('আগের লেখা','Previous entries')}</h3>${(db.diary||[]).slice().reverse().map((x,i)=>`<div class="listitem"><b>${esc(x.date)}</b><p>${esc(x.text)}</p><button class="btn small danger" data-del-diary="${db.diary.length-1-i}">${t('মুছুন','Delete')}</button></div>`).join('')||`<div class="empty">${t('এখনো কোনো লেখা নেই।','No entries yet.')}</div>`}</div>`;$('#addDiary').onclick=()=>{let x=$('#diaryText').value.trim();if(!x)return;db.diary.push({date:today(),text:x});save();render()};v.querySelectorAll('[data-del-diary]').forEach(b=>b.onclick=()=>{if(confirm(t('এই লেখা মুছবে?','Delete this entry?'))){db.diary.splice(+b.dataset.delDiary,1);save();render()}})}
-function finance(v){let sum=(type)=>db.finance.filter(x=>x.type===type&&x.date.startsWith(today().slice(0,7))).reduce((a,x)=>a+Number(x.amount),0);v.innerHTML=`<div class="card"><h2>${t('আয়-ব্যয়ের হিসাব','Income & expenses')}</h2><div class="grid"><div class="metric"><span class="smallmuted">${t('মাসের আয়','Monthly income')}</span><b>৳${sum('in').toFixed(0)}</b></div><div class="metric"><span class="smallmuted">${t('মাসের ব্যয়','Monthly expenses')}</span><b>৳${sum('out').toFixed(0)}</b></div></div><label>${t('ধরন','Type')}</label><select class="field" id="finType"><option value="in">${t('আয়','Income')}</option><option value="out">${t('ব্যয়','Expense')}</option></select><label>${t('পরিমাণ (৳)','Amount (৳)')}</label><input class="field" id="finAmount" type="number" min="0" step="0.01"><label>${t('বিবরণ','Description')}</label><input class="field" id="finNote" placeholder="${t('যেমন: বাজার, বেতন…','e.g. groceries, salary…')}"><button class="btn primary" id="addFin">${t('লেনদেন সংরক্ষণ','Save transaction')}</button></div><div class="card"><h3>${t('লেনদেনের তালিকা','Transactions')}</h3>${db.finance.slice().reverse().map((x,i)=>`<div class="listitem"><b>${x.type==='in'?'+':'−'} ৳${Number(x.amount).toFixed(2)}</b> · ${esc(x.note)}<div class="smallmuted">${esc(x.date)}</div><button class="btn small danger" data-del-fin="${db.finance.length-1-i}">${t('মুছুন','Delete')}</button></div>`).join('')||`<div class="empty">${t('কোনো লেনদেন নেই।','No transactions yet.')}</div>`}</div>`;$('#addFin').onclick=()=>{let a=Number($('#finAmount').value);if(!(a>0))return alert(t('সঠিক পরিমাণ লিখো','Enter a valid amount'));db.finance.push({type:$('#finType').value,amount:a,note:$('#finNote').value.trim(),date:today()});save();render()};v.querySelectorAll('[data-del-fin]').forEach(b=>b.onclick=()=>{db.finance.splice(+b.dataset.delFin,1);save();render()})}
-function reports(v){let keys=Object.keys(db.days).sort().slice(-30);let avg=keys.length?Math.round(keys.reduce((a,k)=>a+groups.reduce((s,g,gi)=>s+groupScore(gi,db.days[k]),0),0)/keys.length):0;v.innerHTML=`<div class="card"><h2>${t('অগ্রগতির রিপোর্ট','Progress reports')}</h2><div class="metric"><span class="smallmuted">${t('শেষ ৩০ দিনের গড় স্কোর','Last 30 days average')}</span><b>${avg}/100</b></div><p class="muted">${t('যে দিনগুলোতে তথ্য সংরক্ষণ করেছ, শুধু সেগুলো গণনা করা হয়েছে।','Only days with saved records are included.')}</p></div><div class="card"><h3>${t('সাম্প্রতিক দিন','Recent days')}</h3>${keys.slice().reverse().map(k=>{let n=groups.reduce((s,g,gi)=>s+groupScore(gi,db.days[k]),0);return `<div class="listitem"><div class="sectionhead"><b>${k}</b><b>${n}/100</b></div><div class="bar"><i style="width:${n}%"></i></div></div>`}).join('')||`<div class="empty">${t('রিপোর্ট তৈরির জন্য দৈনিক তথ্য যোগ করো।','Add daily records to build reports.')}</div>`}</div><div class="card"><h3>${t('বিভাগভিত্তিক শেষ ৩০ দিনের অগ্রগতি','Category progress · last 30 days')}</h3>${groups.map((g,gi)=>{let max=(gi===0?30:g.items.reduce((a,x)=>a+x[2],0))*Math.max(keys.length,1);let n=keys.reduce((s,k)=>s+groupScore(gi,db.days[k]),0);return `<div class="listitem">${t(g.bn,g.en)} <b style="float:right">${n}/${max}</b><div class="bar"><i style="width:${max?n/max*100:0}%"></i></div></div>`}).join('')}</div>`}
-function settings(v){v.innerHTML=`<div class="card"><h2>${t('সেটিংস','Settings')}</h2><label>${t('ভাষা','Language')}</label><select id="setLang" class="field"><option value="bn">বাংলা</option><option value="en">English</option></select><label>${t('থিম','Theme')}</label><select id="setTheme" class="field"><option value="light">${t('লাইট','Light')}</option><option value="dark">${t('ডার্ক','Dark')}</option></select><hr style="border:0;border-top:1px solid var(--line)"><h3>${t('নামাজের সময়সূচি','Prayer times')}</h3><p class="muted">${t('নিজের জেলা বা শহরের নাম ইংরেজিতে লিখো। সময়সূচি ইন্টারনেট থেকে আসবে।','Enter your district or city in English. Timings are fetched online.')}</p><label>${t('জেলা/শহর','District / City')}</label><input class="field" id="prCity" value="${esc(db.prayerSettings?.city||'')}" placeholder="e.g. Khulna"><label>${t('হিসাব পদ্ধতি','Calculation method')}</label><select class="field" id="prMethod"><option value="1">Karachi (Bangladesh commonly used)</option><option value="3">Muslim World League</option></select><label>${t('আসরের হিসাব','Asr calculation')}</label><select class="field" id="prSchool"><option value="1">${t('হানাফি','Hanafi')}</option><option value="0">${t('শাফেয়ি / স্ট্যান্ডার্ড','Shafi / Standard')}</option></select><label><input type="checkbox" id="prNotify" ${db.prayerSettings?.notify!==false?'checked':''}> ${t('নামাজের নোটিফিকেশন চালু','Enable prayer notifications')}</label><label>${t('ওয়াক্তের কত মিনিট আগে স্মরণ করাবে','Reminder before prayer')}</label><select class="field" id="prMinutes"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select><button class="btn primary" id="savePrayerSettings">${t('সময় ও সেটিংস সংরক্ষণ','Save & update prayer times')}</button><p class="smallmuted">${t('নোটিফিকেশন: ওয়াক্তের ১০ মিনিট আগে (নির্বাচিত সময়) এবং ওয়াক্ত শুরু হলে। অ্যাপ/ব্রাউজার চালু থাকতে হবে; বন্ধ থাকলে অ্যালার্ম নিশ্চিত নয়।','Notifications: before prayer (selected lead time) and at prayer start. App/browser must remain open; background delivery is not guaranteed.')}</p><hr style="border:0;border-top:1px solid var(--line)"><h3>${t('রিমাইন্ডার','Reminders')}</h3><p class="muted">${t('রিমাইন্ডার চালু করতে নোটিফিকেশন অনুমতি দাও। ব্রাউজার/অ্যাপ চালু থাকা অবস্থায় নির্ধারিত সময়ে স্মরণ করাবে; বন্ধ অবস্থায় নির্ভরযোগ্য ব্যাকগ্রাউন্ড অ্যালার্মের নিশ্চয়তা নেই।','Allow notifications for reminders. This version checks reminders while the app is open; reliable background alarms are not guaranteed when closed.')}</p><label><input type="checkbox" id="remOn" ${db.reminders.enabled?'checked':''}> ${t('দৈনিক আত্মপর্যালোচনার রিমাইন্ডার','Daily reflection reminder')}</label><input type="time" id="remTime" class="field" value="${db.reminders.time||'21:30'}"><button class="btn" id="saveSettings">${t('সেটিংস সংরক্ষণ','Save settings')}</button><button class="btn" id="notify">${t('নোটিফিকেশন পরীক্ষা','Test notification')}</button></div><div class="card"><h3>${t('ডেটা ব্যাকআপ','Data backup')}</h3><p class="muted">${t('ফোন পরিবর্তন বা ডেটা হারানোর আগে JSON ব্যাকআপ ডাউনলোড করে রাখো।','Download a JSON backup before changing phones or clearing browser data.')}</p><div class="row"><button class="btn primary" id="export">${t('ব্যাকআপ ডাউনলোড','Download backup')}</button><label class="btn">${t('ব্যাকআপ ফিরিয়ে আনো','Restore backup')}<input type="file" id="import" accept="application/json" hidden></label></div><button class="btn danger" id="clear" style="margin-top:12px">${t('সব ডেটা মুছে ফেলো','Delete all data')}</button></div><div class="card"><h3>${t('তথ্য ও গোপনীয়তা','Privacy')}</h3><p class="muted">${t('তথ্য এই ব্রাউজারের Local Storage-এ থাকে। ব্রাউজারের ডেটা মুছে ফেললে তথ্য হারাতে পারে। নিয়মিত ব্যাকআপ রাখো।','Data is stored in this browser’s local storage. Clearing browser data may erase it. Keep regular backups.')}</p></div>`;$('#setLang').value=db.settings.lang;$('#setTheme').value=db.settings.theme;$('#prMethod').value=String(db.prayerSettings?.method??1);$('#prSchool').value=String(db.prayerSettings?.school??1);$('#prMinutes').value=String(db.prayerSettings?.minutes??10);$('#savePrayerSettings').onclick=async()=>{db.prayerSettings={city:$('#prCity').value.trim()||'Dhaka',country:'Bangladesh',method:Number($('#prMethod').value),school:Number($('#prSchool').value),notify:$('#prNotify').checked,minutes:Number($('#prMinutes').value)};save();if(db.prayerSettings.notify&&'Notification'in window&&Notification.permission==='default')await Notification.requestPermission();await fetchPrayerTimes(true);render()};$('#saveSettings').onclick=()=>{db.settings.lang=$('#setLang').value;db.settings.theme=$('#setTheme').value;db.reminders.enabled=$('#remOn').checked;db.reminders.time=$('#remTime').value;save();render()};$('#notify').onclick=async()=>{if(!('Notification'in window))return alert('Notifications are not supported here');let p=await Notification.requestPermission();if(p==='granted')new Notification(t('আমার আত্মশুদ্ধি','My Tazkiyah'),{body:t('আজকের আত্মপর্যালোচনা সম্পন্ন করো।','Complete your daily reflection.')});else alert(t('নোটিফিকেশন অনুমতি পাওয়া যায়নি','Notification permission not granted'))};$('#export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amar-atmashuddhi-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};$('#import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.days||!x.settings)throw 0;if(confirm(t('বর্তমান ডেটার বদলে ব্যাকআপ আনবে?','Replace current data with this backup?'))){db=x;save();render()}}catch(_){alert(t('ব্যাকআপ ফাইলটি সঠিক নয়','Invalid backup file'))}};$('#clear').onclick=()=>{if(confirm(t('নিশ্চিত? সব তথ্য মুছে যাবে। আগে ব্যাকআপ নাও।','Are you sure? All data will be erased. Back up first.'))){db={days:{},...fresh()};save();render()}}}
+function renderPrayerTimesCard(v){
+  let box=v.querySelector('#prayerTimesContent');if(!box)return;
+  let data=getPrayerData();
+  if(!data){box.innerHTML=`<p class="muted">${t('সময়সূচি আপডেট হচ্ছে…','Fetching exact timings…')}</p>`;fetchPrayerTimes(false);return}
+  let now=new Date(),mins=now.getHours()*60+now.getMinutes();
+  let items=PRAYER_KEYS.map((k,i)=>({key:k,name:t(PRAYER_BN[i],['Fajr','Dhuhr','Asr','Maghrib','Isha'][i]),mins:parsePrayerMins(data[k]),time:fmtPrayerTime(data[k])})).filter(x=>x.mins>=0);
+  let next=items.find(x=>x.mins>mins)||items[0],nextM=next?(next.mins>mins?next.mins:next.mins+1440):0,delta=nextM-mins;
+  let sunriseM=parsePrayerMins(data.Sunrise),current=null;
+  for(let i=0;i<items.length;i++){let a=items[i].mins,b=i===0?sunriseM:(items[i+1]?.mins??(items[0]?.mins??0)+1440);if(mins>=a&&mins<b)current=items[i]}
+  let ends=items.map((x,i)=>i===0?data.Sunrise:(items[i+1]?.time||items[0]?.time));
+
+  box.innerHTML=`
+  <div style="background:var(--green-soft);border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div class="smallmuted">${t('পরবর্তী ওয়াক্ত','Next Prayer')}</div>
+      <b style="font-size:18px;color:var(--green)">${next?next.name:'—'} · ${next?next.time:''}</b>
+    </div>
+    <div style="text-align:right">
+      <span class="pill">${t('বাকি','in')} ${Math.floor(delta/60)}h ${delta%60}m</span>
+      <div class="smallmuted" style="margin-top:4px">${t('সূর্যোদয়','Sunrise')}: ${fmtPrayerTime(data.Sunrise)}</div>
+    </div>
+  </div>
+  ${items.map((x,i)=>`<div class="listitem" style="display:flex;justify-content:space-between;padding:8px 0">
+    <span>${current&&current.key===x.key?'🟢 ':''}${x.name}</span>
+    <b>${x.time} – ${fmtPrayerTime(ends[i])}</b>
+  </div>`).join('')}`;
+}
+
+async function fetchPrayerTimes(showMsg=true){
+  let cfg=db.prayerSettings||fresh().prayerSettings;
+  let lat=cfg.lat||23.8907,lon=cfg.lon||89.1099;
+  try{
+    let date=new Date(),d=String(date.getDate()).padStart(2,'0')+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+date.getFullYear();
+    let r=await fetch(`https://api.aladhan.com/v1/timings/${d}?latitude=${lat}&longitude=${lon}&method=${cfg.method||1}&school=${cfg.school??1}`);
+    let j=await r.json();if(j.code!==200||!j.data?.timings)throw Error();
+    db.prayerTimes=j.data.timings;db.prayerHijri=j.data.date?.hijri||null;db.prayerDate=prayerDateKey();save();
+    let v=document.querySelector('#view');
+    if(page==='home'&&v){renderPrayerTimesCard(v)}
+    if(showMsg)toast(t('নামাজের সময়সূচি আপডেট হয়েছে','Prayer timetable updated'));
+  }catch(e){
+    let box=document.querySelector('#prayerTimesContent');
+    if(box)box.innerHTML=`<p class="muted">${t('সময় আনতে ইন্টারনেট সংযোগ প্রয়োজন।','Internet required for timings.')}</p>`;
+  }
+}
+
+/* 3. DIARY, 4. FINANCE, 5. REPORTS, 6. SETTINGS */
+function diary(v){
+  v.innerHTML=`<div class="card"><h2>✎ ${t('ব্যক্তিগত ডায়েরি','Personal Diary')}</h2><textarea id="diaryText" class="field" rows="4" placeholder="${t('আজকের উপলব্ধি, শুকরিয়া বা ভাবনা লিখো…','Write your reflections or gratitude…')}"></textarea><button class="btn primary" id="addDiary">${t('সংরক্ষণ করো','Save Entry')}</button></div>
+  <div class="card"><h3>${t('পূর্ববর্তী লেখা','Previous Entries')}</h3>${(db.diary||[]).slice().reverse().map((x,i)=>`<div class="listitem"><div class="sectionhead"><b>${esc(x.date)}</b><button class="icon-mini" data-del-diary="${db.diary.length-1-i}">🗑</button></div><p style="margin:6px 0 0">${esc(x.text)}</p></div>`).join('')||`<div class="empty">${t('এখনো কোনো লেখা নেই।','No entries yet.')}</div>`}</div>`;
+  $('#addDiary').onclick=()=>{let x=$('#diaryText').value.trim();if(!x)return;db.diary.push({date:today(),text:x});save();toast(t('ডায়েরিতে সংরক্ষিত হয়েছে','Saved to diary'));render()};
+  v.querySelectorAll('[data-del-diary]').forEach(b=>b.onclick=()=>{if(confirm(t('মুছে ফেলবে?','Delete?'))){db.diary.splice(+b.dataset.delDiary,1);save();render()}});
+}
+
+function finance(v){
+  let sum=(type)=>db.finance.filter(x=>x.type===type&&x.date.startsWith(today().slice(0,7))).reduce((a,x)=>a+Number(x.amount),0);
+  v.innerHTML=`<div class="card"><h2>৳ ${t('আয়-ব্যয়ের হিসাব','Income & Expenses')}</h2><div class="grid"><div class="metric"><span class="smallmuted">${t('এই মাসের আয়','Monthly Income')}</span><b>৳${sum('in').toFixed(0)}</b></div><div class="metric"><span class="smallmuted">${t('এই মাসের ব্যয়','Monthly Expense')}</span><b style="color:var(--red)">৳${sum('out').toFixed(0)}</b></div></div><div class="row" style="margin-top:10px"><select class="field" id="finType"><option value="out">${t('ব্যয় (-)', 'Expense (-)')}</option><option value="in">${t('আয় (+)', 'Income (+)')}</option></select><input class="field" id="finAmount" type="number" placeholder="৳ 0"></div><input class="field" id="finNote" placeholder="${t('বিবরণ (যেমন: বাজার, সাদাকা, বেতন)…','Note…')}"><button class="btn primary" id="addFin">${t('লেনদেন যোগ করো','Add Transaction')}</button></div>
+  <div class="card"><h3>${t('সাম্প্রতিক লেনদেন','Recent Transactions')}</h3>${db.finance.slice().reverse().map((x,i)=>`<div class="listitem" style="display:flex;justify-content:space-between;align-items:center"><div><b style="color:${x.type==='in'?'var(--green)':'var(--red)'}">${x.type==='in'?'+':'−'} ৳${Number(x.amount).toFixed(0)}</b> · ${esc(x.note)}<div class="smallmuted">${esc(x.date)}</div></div><button class="icon-mini" data-del-fin="${db.finance.length-1-i}">🗑</button></div>`).join('')||`<div class="empty">${t('কোনো লেনদেন নেই।','No transactions yet.')}</div>`}</div>`;
+  $('#addFin').onclick=()=>{let a=Number($('#finAmount').value);if(!(a>0))return toast(t('সঠিক পরিমাণ লিখো','Enter valid amount'));db.finance.push({type:$('#finType').value,amount:a,note:$('#finNote').value.trim(),date:today()});save();toast(t('লেনদেন সংরক্ষিত','Saved'));render()};
+  v.querySelectorAll('[data-del-fin]').forEach(b=>b.onclick=()=>{db.finance.splice(+b.dataset.delFin,1);save();render()});
+}
+
+function reports(v){
+  let keys=Object.keys(db.days).sort().slice(-14);
+  let avg=keys.length?Math.round(keys.reduce((a,k)=>a+calcProgress(k).pct,0)/keys.length):0;
+  v.innerHTML=`<div class="card"><h2>▥ ${t('অগ্রগতির রিপোর্ট','Progress Analytics')}</h2><div class="grid"><div class="metric"><span class="smallmuted">${t('গড় স্কোর','Average Score')}</span><b>${avg}%</b></div><div class="metric"><span class="smallmuted">${t('বর্তমান স্ট্রিক','Current Streak')}</span><b>🔥 ${calcStreak()} ${t('দিন','days')}</b></div></div></div>
+  <div class="card"><h3>${t('সাম্প্রতিক দিনসমূহ','Recent Days')}</h3>${keys.slice().reverse().map(k=>{let p=calcProgress(k);return `<div class="listitem"><div class="sectionhead"><b>${k}</b><b>${p.pct}% (${p.doneCount}/${p.totalCount})</b></div><div class="bar"><i style="width:${p.pct}%"></i></div></div>`}).join('')||`<div class="empty">${t('রিপোর্টের জন্য নিয়মিত টাস্ক সম্পন্ন করো।','Complete tasks to see reports.')}</div>`}</div>`;
+}
+
+function settings(v){
+  let cfg=db.prayerSettings||fresh().prayerSettings,distObj=LOCATIONS[cfg.district]||LOCATIONS.Kushtia;
+  v.innerHTML=`<div class="card"><h2>⚙ ${t('সেটিংস','Settings')}</h2>
+    <label class="smallmuted">${t('জেলা (কুষ্টিয়া, চাঁদপুর, ঢাকা)','District')}</label><select class="field" id="prDistrict">${Object.values(LOCATIONS).map(d=>`<option value="${d.en}">${t(d.bn,d.en)}</option>`).join('')}</select>
+    <label class="smallmuted">${t('থানা / উপজেলা','Thana / Upazila')}</label><select class="field" id="prThana">${distObj.thanas.map(th=>`<option value="${th.en}">${t(th.bn,th.en)}</option>`).join('')}</select>
+    <label class="smallmuted">${t('আসরের হিসাব','Asr Method')}</label><select class="field" id="prSchool"><option value="1">${t('হানাফি','Hanafi')}</option><option value="0">${t('শাফেয়ি','Shafi')}</option></select>
+    <button class="btn primary" id="savePrayerSettings">${t('লোকেশন ও সময় আপডেট','Update Location & Timings')}</button>
+  </div>
+  <div class="card"><h3>${t('ডেটা ব্যাকআপ ও রিসেট','Backup & Reset')}</h3>
+    <div class="row"><button class="btn primary" id="export">${t('ব্যাকআপ ডাউনলোড','Download JSON')}</button><label class="btn">${t('রিস্টোর','Restore')}<input type="file" id="import" accept="application/json" hidden></label></div>
+    <button class="btn danger" id="clear" style="margin-top:12px;width:100%">${t('সব ডেটা রিসেট করো','Reset All Data')}</button>
+  </div>`;
+  $('#prDistrict').value=distObj.en;$('#prThana').value=cfg.thana;$('#prSchool').value=String(cfg.school??1);
+  $('#prDistrict').onchange=()=>{let d=LOCATIONS[$('#prDistrict').value];$('#prThana').innerHTML=d.thanas.map(th=>`<option value="${th.en}">${t(th.bn,th.en)}</option>`).join('')};
+  $('#savePrayerSettings').onclick=async()=>{db.prayerSettings.school=Number($('#prSchool').value);await applyLocation($('#prDistrict').value,$('#prThana').value,true);render()};
+  $('#export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amar-atmashuddhi-'+today()+'.json';a.click()};
+  $('#import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.days)throw 0;db=x;save();toast(t('ব্যাকআপ রিস্টোর হয়েছে','Restored'));render()}catch(_){toast(t('ভুল ফাইল','Invalid file'))}};
+  $('#clear').onclick=()=>{if(confirm(t('সব তথ্য মুছে ডিফল্ট অবস্থায় ফিরিয়ে আনবে?','Reset everything to default?'))){db=fresh();save();render()}};
+}
+
 function go(p){page=p;render()}
-$('#langBtn').onclick=()=>{db.settings.lang=lang()?'bn':'en';save();render()};$('#themeBtn').onclick=()=>{db.settings.theme=db.settings.theme==='dark'?'light':'dark';save();render()};
-function reminderCheck(){if(!db.reminders.enabled||!('Notification'in window)||Notification.permission!=='granted')return;let d=new Date(),hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0'),key=today()+db.reminders.time;if(hh+':'+mm===db.reminders.time&&localStorage.getItem('lastReminder')!==key){new Notification(t('আমার আত্মশুদ্ধি','My Tazkiyah'),{body:t('আজকের আত্মপর্যালোচনা ও ডায়েরি সম্পন্ন করো।','Complete today’s reflection and diary.')});localStorage.setItem('lastReminder',key)}}
-setInterval(()=>{reminderCheck();prayerReminderCheck();if(page==='home'){let v=document.querySelector('#view');if(v)renderPrayerTimesCard(v)}},30000);
+$('#fabAdd').onclick=()=>openTaskModal();
+$('#langBtn').onclick=()=>{db.settings.lang=lang()?'bn':'en';save();render()};
+$('#themeBtn').onclick=()=>{db.settings.theme=db.settings.theme==='dark'?'light':'dark';save();render()};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').classList.remove('hidden')});
+$('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').classList.add('hidden')};
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
-</script></body></html>
+</script>
+</body>
+</html>
